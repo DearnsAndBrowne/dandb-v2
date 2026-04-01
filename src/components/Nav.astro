@@ -1,0 +1,108 @@
+---
+const links = [
+  { href: '#introduction', label: 'About' },
+  { href: '#lifesciences',  label: 'Life Sciences' },
+  { href: '#certified',     label: 'Certified' },
+  { href: '#team',          label: 'Our Team' },
+  { href: '#contact',       label: 'Contact' },
+];
+---
+
+<header
+  x-data="{ open: false, scrolled: false }"
+  x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 40 })"
+  :class="scrolled ? 'bg-white/95 backdrop-blur shadow-sm' : 'bg-transparent'"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+>
+  <nav class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <img
+          src="/images/DandBcircle.svg"
+          alt="Dearns & Browne"
+          width="36"
+          height="36"
+          class="h-9 w-9 shrink-0"
+        />
+        <span
+          class="text-sm font-semibold tracking-wide transition-colors"
+          :class="scrolled ? 'text-slate-800' : 'text-white'"
+        >
+          Dearns &amp; Browne
+        </span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden items-center gap-8 md:flex">
+        {links.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="text-sm font-medium transition-colors"
+              :class="scrolled ? 'text-slate-600 hover:text-violet-700' : 'text-white/80 hover:text-white'"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- CTA button (desktop) -->
+      <a
+        href="#contact"
+        class="hidden md:inline-flex items-center rounded-full px-4 py-1.5 text-sm font-semibold transition-all ring-1"
+        :class="scrolled
+          ? 'bg-violet-700 text-white ring-violet-700 hover:bg-violet-800'
+          : 'text-white ring-white/60 hover:bg-white/10'"
+      >
+        Get a quote
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button
+        @click="open = !open"
+        class="md:hidden rounded-md p-2 transition-colors"
+        :class="scrolled ? 'text-slate-700 hover:bg-slate-100' : 'text-white hover:bg-white/10'"
+        aria-label="Toggle menu"
+      >
+        <svg x-show="!open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg x-show="open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div
+      x-show="open"
+      x-transition
+      class="border-t border-white/20 bg-violet-900/95 backdrop-blur md:hidden"
+    >
+      <ul class="space-y-1 px-4 py-4">
+        {links.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              @click="open = false"
+              class="block rounded-md px-3 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+        <li class="pt-2">
+          <a
+            href="#contact"
+            @click="open = false"
+            class="block rounded-full bg-white px-4 py-2 text-center text-sm font-semibold text-violet-800"
+          >
+            Get a quote
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>

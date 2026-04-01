@@ -1,0 +1,64 @@
+---
+const services = [
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.5 3h5M10 3v6.5L4.5 19a1.5 1.5 0 001.3 2.25h12.4A1.5 1.5 0 0019.5 19L14 9.5V3M8 14h8" />`,
+    title: 'Pharmaceutical & Medical',
+    description: 'Clinical trials, SPCs, PILs, medical records, journal articles and regulatory documentation.',
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />`,
+    title: 'Certified Translations',
+    description: 'Birth and marriage certificates, qualifications, ID documents — certified by CIOL Chartered Linguists.',
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />`,
+    title: 'Editing & Proofreading',
+    description: 'Post-editing of machine translation (MTPE), proofreading and transcreation for pharmaceutical and technical content.',
+  },
+  {
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />`,
+    title: 'Other Sectors',
+    description: 'Technical, education, leisure, tourism, marketing and advertising translation.',
+  },
+];
+---
+
+<section id="introduction" class="py-24 bg-white">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+
+    <!-- Section header -->
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        Specialist translation services
+      </h2>
+      <p class="mt-4 text-lg text-slate-600 leading-relaxed">
+        Founded in 2011, Dearns &amp; Browne is a partnership of two freelance
+        translators specialising in pharmaceutical and medical translation.
+        Both partners hold MAs in Applied Translation Studies and are
+        Members and Chartered Linguists of the
+        <a href="https://www.ciol.org.uk/find-a-linguist" class="text-violet-700 underline hover:text-violet-900" target="_blank" rel="noopener">CIOL</a>.
+      </p>
+    </div>
+
+    <!-- Service cards -->
+    <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map(({ icon, title, description }) => (
+        <div class="rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-100 hover:ring-violet-200 hover:bg-violet-50/50 transition-all">
+          <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" set:html={icon} />
+          </div>
+          <h3 class="font-semibold text-slate-900">{title}</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">{description}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Contact nudge -->
+    <p class="mt-12 text-center text-slate-500 text-sm">
+      Questions about a specific project?
+      <a href="mailto:info@dearnsandbrowne.co.uk" class="font-medium text-violet-700 hover:underline">
+        info@dearnsandbrowne.co.uk
+      </a>
+    </p>
+  </div>
+</section>

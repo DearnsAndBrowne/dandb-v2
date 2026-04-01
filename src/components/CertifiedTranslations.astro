@@ -1,0 +1,87 @@
+---
+const documents = [
+  'Birth certificates',
+  'Marriage & divorce certificates',
+  'Academic qualifications & transcripts',
+  'Passport & ID documents',
+  'Death certificates',
+  'Legal documents & contracts',
+  'Police clearance certificates',
+  'Company documents',
+];
+---
+
+<section id="certified" class="py-24 bg-white">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+
+      <!-- Text -->
+      <div>
+        <span class="text-sm font-semibold uppercase tracking-widest text-teal-700">Official documentation</span>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          Certified Translations
+        </h2>
+        <p class="mt-4 text-lg text-slate-600 leading-relaxed">
+          We provide certified translations of official documents for use in
+          the UK and internationally. As CIOL Chartered Linguists, our
+          translations are widely accepted by UK government bodies, courts,
+          universities and employers.
+        </p>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Annabel is additionally registered with the Greek Embassy (UK) as
+          an approved translator for Greek documents, providing an extra
+          layer of official recognition for Greek-language certification work.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="#contact"
+            class="inline-flex items-center justify-center rounded-full bg-violet-700 px-6 py-3 text-sm font-semibold text-white hover:bg-violet-800 transition-colors"
+          >
+            Request a certified translation
+          </a>
+          <span class="flex flex-col gap-1.5">
+            <a
+              href="https://www.ciol.org.uk/29964"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 transition-colors"
+            >
+              Verify Philippa's CIOL membership
+            </a>
+            <a
+              href="https://www.ciol.org.uk/26514"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50 transition-colors"
+            >
+              Verify Annabel's CIOL membership
+            </a>
+          </span>
+        </div>
+      </div>
+
+      <!-- Document list -->
+      <div class="rounded-2xl bg-slate-50 p-8 ring-1 ring-slate-100">
+        <h3 class="font-semibold text-slate-900 mb-5">Documents we translate</h3>
+        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {documents.map(doc => (
+            <li class="flex items-center gap-2 text-sm text-slate-700">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-100 text-violet-700">
+                <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              {doc}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 text-xs text-slate-500 leading-relaxed">
+          All certified translations include a signed statement of accuracy
+          and our CIOL membership credentials. Turnaround times vary by
+          document complexity — contact us for a quote.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

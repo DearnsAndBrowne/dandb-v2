@@ -1,0 +1,92 @@
+---
+const areas = [
+  {
+    title: 'Clinical Trials',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.5 3h5M10 3v6.5L4.5 19a1.5 1.5 0 001.3 2.25h12.4A1.5 1.5 0 0019.5 19L14 9.5V3M8 14h8" />`,
+    items: [
+      'Clinical Trial Agreements',
+      'Protocols & synopses',
+      'Patient Information Sheets & ICFs',
+      'Ethics committee correspondence',
+      'Case Report Forms (CRFs)',
+      'Regulatory correspondence',
+    ],
+  },
+  {
+    title: 'Pharmaceutical',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />`,
+    items: [
+      'Summaries of Product Characteristics (SPCs)',
+      'Patient Information Leaflets (PILs)',
+      'Packaging & labelling',
+      'User guides & instructions for use',
+      'ADR reporting documentation',
+      'Regulatory submissions',
+    ],
+  },
+  {
+    title: 'Medical',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />`,
+    items: [
+      'Medical records & reports',
+      'Hospital discharge summaries',
+      'Journal articles & research papers',
+      'Pharmacological studies',
+      'Medical device documentation',
+      'Clinical study reports',
+    ],
+  },
+];
+---
+
+<section id="lifesciences" class="py-24 bg-gradient-to-br from-slate-900 to-violet-950">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold uppercase tracking-widest text-teal-400">Specialist area</span>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Life Sciences
+      </h2>
+      <p class="mt-4 text-lg text-violet-200 leading-relaxed">
+        Both partners have deep roots in the pharmaceutical and clinical
+        research sector — not just as translators, but as industry
+        practitioners. Philippa managed a clinical trial translation
+        agency; Annabel worked as a Clinical Trials Assistant at an
+        Italian CRO, setting up and managing international trials.
+      </p>
+    </div>
+
+    <div class="mt-16 grid gap-8 md:grid-cols-3">
+      {areas.map(({ title, icon, items }) => (
+        <div class="rounded-2xl bg-white/5 p-8 ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+          <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-500/20 text-teal-400">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" set:html={icon} />
+          </div>
+          <h3 class="text-lg font-semibold text-white">{title}</h3>
+          <ul class="mt-4 space-y-2">
+            {items.map(item => (
+              <li class="flex items-start gap-2 text-sm text-violet-200">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 text-center">
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2 rounded-full bg-teal-500 px-7 py-3 text-sm font-semibold text-white hover:bg-teal-400 transition-colors"
+      >
+        Request a quote for your project
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

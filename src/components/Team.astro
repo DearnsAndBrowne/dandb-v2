@@ -1,0 +1,112 @@
+---
+const team = [
+  {
+    name: 'Philippa Dearns',
+    photo: '/images/philippa.jpg',
+    languages: 'Italian & Spanish → English',
+    email: 'philippa@dearnsandbrowne.co.uk',
+    linkedin: 'https://www.linkedin.com/in/philippa-dearns-1a127932/',
+    ciolUrl: 'https://www.ciol.org.uk/29964',
+    credentials: [
+      'MA Applied Translation Studies (University of Leeds, 2011)',
+      'CIOL Chartered Linguist (MCIL) — Spanish, Italian, Translation & Education',
+      'CIOL Mentoring Platform mentor',
+      'Translator and teacher at the University of Leeds (undergraduate & postgraduate)',
+    ],
+    bio: 'Philippa has worked in the translation industry since 2002, both in Italy and the UK. From 2007 to 2010 she managed a UK translation agency specialising in clinical trial, patent and trademark documentation. She now teaches translation at the University of Leeds alongside her freelance practice.',
+  },
+  {
+    name: 'Annabel Browne',
+    photo: '/images/annabel.jpg',
+    languages: 'Italian, French & Greek → English',
+    email: 'annabel@dearnsandbrowne.co.uk',
+    linkedin: 'https://www.linkedin.com/in/annabel-browne-45626832/',
+    ciolUrl: 'https://www.ciol.org.uk/26514',
+    credentials: [
+      'MA Applied Translation Studies with Distinction (2005)',
+      'CIOL Chartered Linguist (MCIL) — Italian, French & Greek',
+      'Registered Greek Embassy (UK) approved translator',
+      'Former Clinical Trials Assistant at Italian CRO (cardiology focus, 2009–2011)',
+    ],
+    bio: 'Annabel has worked in the translation industry since 2002, living and working in Italy for nine years and Greece for five. Before founding Dearns & Browne she worked as a Clinical Trials Assistant at an Italian Contract Research Organisation, directly managing the setup of international trials. She specialises in certified translations and pharmaceutical/medical work.',
+  },
+];
+---
+
+<section id="team" class="py-24 bg-slate-50">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold uppercase tracking-widest text-teal-700">The partnership</span>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        Our team
+      </h2>
+      <p class="mt-4 text-slate-600 leading-relaxed">
+        We are two freelance translators working in close partnership since 2011.
+        Our success is built on long-term relationships with clients and agencies
+        in the pharmaceutical and medical sectors.
+      </p>
+    </div>
+
+    <div class="mt-16 grid gap-12 lg:grid-cols-2">
+      {team.map(({ name, photo, languages, email, linkedin, ciolUrl, credentials, bio }) => (
+        <div class="rounded-2xl bg-white p-8 ring-1 ring-slate-200 shadow-sm">
+          <div class="flex items-start gap-5">
+            <img
+              src={photo}
+              alt={name}
+              class="h-20 w-20 rounded-full object-cover ring-2 ring-violet-100 shrink-0"
+            />
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">{name}</h3>
+              <p class="text-sm font-medium text-teal-700 mt-0.5">{languages}</p>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <a
+                  href={`mailto:${email}`}
+                  class="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-violet-700 transition-colors"
+                >
+                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  {email}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-5 text-sm text-slate-600 leading-relaxed">{bio}</p>
+
+          <ul class="mt-5 space-y-2">
+            {credentials.map(c => (
+              <li class="flex items-start gap-2 text-sm text-slate-600">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                {c}
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-6 flex items-center gap-4 border-t border-slate-100 pt-5">
+            <a
+              href={linkedin}
+              target="_blank"
+              rel="noopener"
+              class="text-xs font-medium text-slate-500 hover:text-violet-700 transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={ciolUrl}
+              target="_blank"
+              rel="noopener"
+              class="text-xs font-medium text-slate-500 hover:text-violet-700 transition-colors"
+            >
+              Verify CIOL membership ↗
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

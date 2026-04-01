@@ -1,0 +1,64 @@
+---
+const contacts = [
+  {
+    name: 'General enquiries',
+    email: 'info@dearnsandbrowne.co.uk',
+    description: 'For project quotes, new client enquiries, or if you\'re not sure who to contact.',
+  },
+  {
+    name: 'Philippa Dearns',
+    email: 'philippa@dearnsandbrowne.co.uk',
+    description: 'Italian & Spanish to English — pharmaceutical, medical, clinical trials.',
+  },
+  {
+    name: 'Annabel Browne',
+    email: 'annabel@dearnsandbrowne.co.uk',
+    description: 'Italian, French & Greek to English — certified translations, pharmaceutical, medical.',
+  },
+];
+---
+
+<section id="contact" class="py-24 bg-gradient-to-br from-violet-900 via-violet-800 to-teal-700">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-semibold uppercase tracking-widest text-teal-300">Get in touch</span>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Request a quote
+      </h2>
+      <p class="mt-4 text-lg text-violet-100 leading-relaxed">
+        Email us with details of your project — document type, language pair,
+        approximate word count, and deadline if known. We typically respond
+        within a few hours on working days.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-3">
+      {contacts.map(({ name, email, description }) => (
+        <a
+          href={`mailto:${email}`}
+          class="group rounded-2xl bg-white/10 p-6 ring-1 ring-white/20 hover:bg-white/20 transition-all text-left"
+        >
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500/30 text-teal-300">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+          </div>
+          <h3 class="font-semibold text-white">{name}</h3>
+          <p class="mt-1 text-sm text-violet-200 leading-relaxed">{description}</p>
+          <p class="mt-3 text-sm font-medium text-teal-300 group-hover:text-teal-200 transition-colors break-all">
+            {email}
+          </p>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-10 text-center text-sm text-violet-300">
+      <svg class="inline h-4 w-4 mr-1 align-text-bottom" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+      </svg>
+      Based in Menston, West Yorkshire, UK &mdash; working with clients worldwide
+    </div>
+  </div>
+</section>
